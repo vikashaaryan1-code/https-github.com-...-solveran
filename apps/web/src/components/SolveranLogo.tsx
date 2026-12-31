@@ -11,7 +11,7 @@ export function SolveranLogo({
 }) {
   const inner = (
     <div className="flex items-center gap-3">
-      {/* Left: Pixel-accurate SVG viewBox crop of the exact 3D Gold 'S' + Skyscrapers + Globe icon */}
+      {/* Left: Crisp Inline Vector 24K Gold Skyscrapers, 'S' Ribbon & Orbiting Globe Crest */}
       <div
         className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white ${
           dark
@@ -23,17 +23,47 @@ export function SolveranLogo({
           viewBox="175 10 630 208"
           className="h-full w-full"
           role="img"
-          aria-label="SOLVÉRAN® Icon"
+          aria-label="SOLVÉRAN® Crest Icon"
           preserveAspectRatio="xMidYMid meet"
         >
-          <image
-            href="/api/brand/original-logo"
-            x="0"
-            y="0"
-            width="1000"
-            height="500"
-            preserveAspectRatio="none"
+          <defs>
+            <linearGradient id="solveranGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F5DF98" />
+              <stop offset="45%" stopColor="#C89B3C" />
+              <stop offset="100%" stopColor="#8A6114" />
+            </linearGradient>
+            <linearGradient id="solveranOnyx" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#222733" />
+              <stop offset="100%" stopColor="#0D0F14" />
+            </linearGradient>
+          </defs>
+          {/* Skyscrapers Cluster */}
+          <rect x="345" y="130" width="32" height="72" fill="url(#solveranOnyx)" stroke="url(#solveranGold)" strokeWidth="3" />
+          <rect x="385" y="100" width="38" height="102" fill="url(#solveranOnyx)" stroke="url(#solveranGold)" strokeWidth="3" />
+          <polygon points="432,202 432,48 456,28 480,48 480,202" fill="url(#solveranOnyx)" stroke="url(#solveranGold)" strokeWidth="3.5" />
+          <rect x="490" y="75" width="36" height="127" fill="url(#solveranOnyx)" stroke="url(#solveranGold)" strokeWidth="3" />
+          <rect x="534" y="115" width="28" height="87" fill="url(#solveranOnyx)" stroke="url(#solveranGold)" strokeWidth="3" />
+          {/* 3D Metallic Gold 'S' Ribbon & Global Orbit */}
+          <path
+            d="M510 34 C435 12, 365 44, 385 88 C405 130, 520 120, 525 162 C528 190, 465 206, 360 198"
+            fill="none"
+            stroke="url(#solveranGold)"
+            strokeWidth="18"
+            strokeLinecap="round"
           />
+          <path
+            d="M210 198 Q480 218 760 128 Q795 112 720 96"
+            fill="none"
+            stroke="url(#solveranGold)"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          {/* Orbiting Golden Globe */}
+          <circle cx="695" cy="112" r="46" fill="url(#solveranGold)" stroke="#8A6114" strokeWidth="2.5" />
+          <ellipse cx="695" cy="112" rx="22" ry="45" fill="none" stroke="#FFF7D6" strokeWidth="2" opacity="0.7" />
+          <line x1="650" y1="112" x2="740" y2="112" stroke="#FFF7D6" strokeWidth="2" opacity="0.7" />
+          <path d="M660 90 Q695 102 730 90" fill="none" stroke="#FFF7D6" strokeWidth="1.8" opacity="0.6" />
+          <path d="M660 134 Q695 122 730 134" fill="none" stroke="#FFF7D6" strokeWidth="1.8" opacity="0.6" />
         </svg>
       </div>
 
