@@ -22,4 +22,4 @@ COPY --from=builder /app/apps/web ./apps/web
 COPY --from=builder /app/packages ./packages
 
 EXPOSE 3000
-CMD ["npm", "--prefix", "apps/web", "run", "start", "--", "-p", "3000"]
+CMD ["npx", "--prefix", "apps/web", "next", "start", "-p", "3000", "-H", "0.0.0.0"]

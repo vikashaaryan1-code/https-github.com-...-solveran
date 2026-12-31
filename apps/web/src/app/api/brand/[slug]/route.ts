@@ -55,6 +55,25 @@ export async function GET(
       },
     });
   } catch {
-    return NextResponse.json({ error: 'Asset file unavailable' }, { status: 404 });
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E8C97A"/>
+          <stop offset="50%" stop-color="#C89B3C"/>
+          <stop offset="100%" stop-color="#9A7020"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="220" rx="18" fill="#0D0F14"/>
+      <rect x="8" y="8" width="584" height="204" rx="14" fill="none" stroke="url(#g)" stroke-width="3"/>
+      <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-size="64" font-weight="bold" letter-spacing="8" fill="url(#g)">SOLVÉRAN®</text>
+      <text x="50%" y="74%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" letter-spacing="5" fill="#E8C97A">GLOBAL REALTY GROUP</text>
+    </svg>`;
+    return new NextResponse(svg, {
+      status: 200,
+      headers: {
+        'Content-Type': 'image/svg+xml',
+        'Cache-Control': 'public, max-age=3600',
+      },
+    });
   }
 }

@@ -9,10 +9,11 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - HOSTNAME=0.0.0.0
       - NEXT_PUBLIC_API_URL=https://api.solveran.akuldravin.com/api/v1
       - NEXT_PUBLIC_AI_URL=https://ai.solveran.akuldravin.com
-    ports:
-      - "3000:3000"
+    expose:
+      - "3000"
     depends_on:
       - api
       - ai-orchestrator
@@ -29,8 +30,8 @@ services:
       - JWT_SECRET=${JWT_SECRET:-change-me-in-coolify-prod-secret}
     volumes:
       - solveran_api_data:/app/apps/api/data
-    ports:
-      - "4000:4000"
+    expose:
+      - "4000"
     restart: unless-stopped
 
   ai-orchestrator:
@@ -39,8 +40,8 @@ services:
       dockerfile: apps/ai-orchestrator/Dockerfile
     environment:
       - PORT=8000
-    ports:
-      - "8000:8000"
+    expose:
+      - "8000"
     restart: unless-stopped
 
 volumes:
