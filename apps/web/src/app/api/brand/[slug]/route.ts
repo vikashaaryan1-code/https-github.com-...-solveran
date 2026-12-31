@@ -1,7 +1,13 @@
 import { NextResponse } from 'next/server';
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 
-const BRAND_ASSETS: Record<string, { path: string; mime: string }> = {
+const BRAND_ASSETS: Record<string, { publicFile?: string; path: string; mime: string }> = {
+  founder: {
+    publicFile: 'founder-ceo.jpg',
+    path: 'C:/Users/pc/.gemini/antigravity/brain/db2f0652-224a-41db-b4c3-c4d614af5ec6/.user_uploaded/media_1798706569553_34afb10d.jpg',
+    mime: 'image/jpeg',
+  },
   'original-logo': {
     path: 'C:/Users/pc/.gemini/antigravity/brain/db2f0652-224a-41db-b4c3-c4d614af5ec6/.user_uploaded/media_1798693622588_57006180.png',
     mime: 'image/png',
@@ -46,7 +52,17 @@ export async function GET(
     return NextResponse.json({ error: 'Brand asset not found' }, { status: 404 });
   }
   try {
-    const buffer = await readFile(asset.path);
+    let buffer: Buffer | null = null;
+    if (asset.publicFile) {
+      try {
+        buffer = await readFile(path.join(process.cwd(), 'public', 'brand', asset.publicFile));
+      } catch {
+        buffer = null;
+      }
+    }
+    if (!buffer) {
+      buffer = await readFile(asset.path);
+    }
     return new NextResponse(buffer, {
       status: 200,
       headers: {

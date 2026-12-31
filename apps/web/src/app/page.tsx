@@ -13,6 +13,7 @@ import { CompareModal } from '@/components/CompareModal';
 import { WhatsAppAgentWidget } from '@/components/WhatsAppAgentWidget';
 import { MortgageCalculatorWidget } from '@/components/MortgageCalculatorWidget';
 import { AdvisoryAndPostersSection } from '@/components/AdvisoryAndPostersSection';
+import { FounderLeadershipSection } from '@/components/FounderLeadershipSection';
 import { LuxuryFooter } from '@/components/LuxuryFooter';
 import {
   Sparkles,
@@ -356,6 +357,9 @@ export default function HomePage() {
             </div>
           )}
         </section>
+
+        {/* Founder, Director & CEO 3D Glass Executive Showcase */}
+        <FounderLeadershipSection />
 
         {/* Executive Client & Manager Advisory + Launch Posters & Templates */}
         <AdvisoryAndPostersSection />
