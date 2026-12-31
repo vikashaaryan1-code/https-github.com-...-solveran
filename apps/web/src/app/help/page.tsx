@@ -1,6 +1,8 @@
 import { TopNav } from '@/components/TopNav';
 import { LuxuryFooter } from '@/components/LuxuryFooter';
 import { WhatsAppAgentWidget } from '@/components/WhatsAppAgentWidget';
+import { FounderLeadershipSection } from '@/components/FounderLeadershipSection';
+import { CinematicBannerTemplates } from '@/components/CinematicBannerTemplates';
 import { HelpCircle, ShieldCheck, Mail, MapPin } from 'lucide-react';
 
 const OFFICIAL_MAILBOXES = [
@@ -80,6 +82,9 @@ export default function HelpPage() {
             <li>Privacy compliance follows India DPDP Act 2023, UAE PDPL, UK GDPR, and US Fair Housing Act rules.</li>
           </ul>
         </div>
+
+        <FounderLeadershipSection />
+        <CinematicBannerTemplates />
       </main>
       <WhatsAppAgentWidget />
       <LuxuryFooter />

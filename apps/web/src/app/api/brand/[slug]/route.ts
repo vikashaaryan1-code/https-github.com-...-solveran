@@ -76,6 +76,16 @@ export async function GET(
       },
     });
   } catch {
+    const CLOUD_PHOTO_FALLBACKS: Record<string, string> = {
+      'launch-banner': 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80',
+      'advisory-scene': 'https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?auto=format&fit=crop&w=1600&q=80',
+      '4d-poster': 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80',
+      'lead-consult-banner': 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1600&q=80',
+      'marketing-studio-banner': 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80',
+    };
+    if (CLOUD_PHOTO_FALLBACKS[slug]) {
+      return NextResponse.redirect(CLOUD_PHOTO_FALLBACKS[slug], 307);
+    }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500">
       <defs>
         <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">

@@ -2,6 +2,7 @@ import { TopNav } from '@/components/TopNav';
 import { LuxuryFooter } from '@/components/LuxuryFooter';
 import { WhatsAppAgentWidget } from '@/components/WhatsAppAgentWidget';
 import { MortgageCalculatorWidget } from '@/components/MortgageCalculatorWidget';
+import { CinematicBannerTemplates } from '@/components/CinematicBannerTemplates';
 import { Landmark } from 'lucide-react';
 
 export default function MortgagePage() {
@@ -21,6 +22,7 @@ export default function MortgagePage() {
       </section>
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
         <MortgageCalculatorWidget />
+        <CinematicBannerTemplates />
       </main>
       <WhatsAppAgentWidget />
       <LuxuryFooter />

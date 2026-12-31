@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { TopNav } from '@/components/TopNav';
 import { LuxuryFooter } from '@/components/LuxuryFooter';
 import { WhatsAppAgentWidget } from '@/components/WhatsAppAgentWidget';
+import { CinematicBannerTemplates } from '@/components/CinematicBannerTemplates';
 import { ShieldCheck, Scale, Building2, Award } from 'lucide-react';
 
 export default function ReraCompliancePage() {
@@ -77,6 +78,8 @@ export default function ReraCompliancePage() {
             <Award className="h-4 w-4" /> Open Certificate Studio
           </Link>
         </div>
+
+        <CinematicBannerTemplates />
       </main>
       <WhatsAppAgentWidget />
       <LuxuryFooter />

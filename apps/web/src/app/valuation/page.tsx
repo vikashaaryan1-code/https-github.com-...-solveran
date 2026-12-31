@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { TopNav } from '@/components/TopNav';
 import { LuxuryFooter } from '@/components/LuxuryFooter';
 import { WhatsAppAgentWidget } from '@/components/WhatsAppAgentWidget';
+import { CinematicBannerTemplates } from '@/components/CinematicBannerTemplates';
 import { getSession, type AuthSession } from '@/lib/auth';
 import { Sparkles, TrendingUp, AlertCircle, Award, Lock } from 'lucide-react';
 import { formatCurrency } from '@/data/mockProperties';
@@ -121,6 +122,8 @@ export default function ValuationPage() {
             </p>
           </div>
         )}
+
+        <CinematicBannerTemplates />
       </main>
       <WhatsAppAgentWidget />
       <LuxuryFooter />
