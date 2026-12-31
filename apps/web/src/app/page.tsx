@@ -13,6 +13,7 @@ import { CompareModal } from '@/components/CompareModal';
 import { WhatsAppAgentWidget } from '@/components/WhatsAppAgentWidget';
 import { MortgageCalculatorWidget } from '@/components/MortgageCalculatorWidget';
 import { AdvisoryAndPostersSection } from '@/components/AdvisoryAndPostersSection';
+import { CinematicBannerTemplates } from '@/components/CinematicBannerTemplates';
 import { FounderLeadershipSection } from '@/components/FounderLeadershipSection';
 import { LuxuryFooter } from '@/components/LuxuryFooter';
 import {
@@ -363,6 +364,9 @@ export default function HomePage() {
 
         {/* Executive Client & Manager Advisory + Launch Posters & Templates */}
         <AdvisoryAndPostersSection />
+
+        {/* Interactive Client & Employee Lead + Marketing Banner Templates */}
+        <CinematicBannerTemplates />
 
         {/* Country Market Intelligence Pulse */}
         <section>

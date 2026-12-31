@@ -21,22 +21,27 @@ const BRAND_ASSETS: Record<string, { publicFile?: string; path: string; mime: st
     mime: 'image/png',
   },
   'launch-banner': {
+    publicFile: 'launch-banner.jpg',
     path: 'C:/Users/pc/.gemini/antigravity/brain/db2f0652-224a-41db-b4c3-c4d614af5ec6/solveran_launch_banner_1798692386781.jpg',
     mime: 'image/jpeg',
   },
   'advisory-scene': {
+    publicFile: 'advisory-scene.jpg',
     path: 'C:/Users/pc/.gemini/antigravity/brain/db2f0652-224a-41db-b4c3-c4d614af5ec6/solveran_advisory_scene_1798692389501.jpg',
     mime: 'image/jpeg',
   },
   '4d-poster': {
+    publicFile: '4d-poster.jpg',
     path: 'C:/Users/pc/.gemini/antigravity/brain/db2f0652-224a-41db-b4c3-c4d614af5ec6/solveran_4d_poster_1798692387711.jpg',
     mime: 'image/jpeg',
   },
   'lead-consult-banner': {
+    publicFile: 'lead-consult-banner.jpg',
     path: 'C:/Users/pc/.gemini/antigravity/brain/01ce06a4-3373-43b3-bd12-fa39755edad7/solveran_lead_consult_banner_1798696203174.jpg',
     mime: 'image/jpeg',
   },
   'marketing-studio-banner': {
+    publicFile: 'marketing-studio-banner.jpg',
     path: 'C:/Users/pc/.gemini/antigravity/brain/01ce06a4-3373-43b3-bd12-fa39755edad7/solveran_marketing_studio_banner_1798696217755.jpg',
     mime: 'image/jpeg',
   },

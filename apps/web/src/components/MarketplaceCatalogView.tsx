@@ -6,6 +6,7 @@ import { LuxuryFooter } from '@/components/LuxuryFooter';
 import { PropertyStatusBar } from '@/components/PropertyStatusBar';
 import { PropertyDetailModal } from '@/components/PropertyDetailModal';
 import { WhatsAppAgentWidget } from '@/components/WhatsAppAgentWidget';
+import { CinematicBannerTemplates } from '@/components/CinematicBannerTemplates';
 import { fetchApprovedProperties, FALLBACK_SUBMISSIONS, type PropertyCategory, type SubmissionDTO } from '@/lib/api';
 import { formatCurrency } from '@/data/mockProperties';
 import type { PropertyListing } from '@aurelion/shared';
@@ -81,12 +82,25 @@ export function MarketplaceCatalogView({
     });
   }, [items, country, defaultCategory, defaultTransaction, readyOnly, query]);
 
+  const heroBanner =
+    defaultCategory === 'OFF_PLAN'
+      ? '/api/brand/launch-banner'
+      : defaultCategory === 'LUXURY_VILLA' || defaultTransaction === 'SALE'
+      ? '/api/brand/advisory-scene'
+      : '/api/brand/4d-poster';
+
   return (
     <div className="min-h-screen bg-[#FAF8F4] text-[#0D0F14]">
       <TopNav />
 
-      <section className="bg-[#0D0F14] px-4 py-12 text-white sm:px-6">
-        <div className="mx-auto max-w-7xl">
+      <section className="relative overflow-hidden bg-[#0D0F14] px-4 py-14 text-white sm:px-6">
+        <img
+          src={heroBanner}
+          alt={title}
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0F14] via-[#0D0F14]/85 to-[#0D0F14]/55" />
+        <div className="relative z-10 mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C89B3C]/50 bg-[#C89B3C]/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-[#E8C97A]">
             <Sparkles className="h-3.5 w-3.5 text-[#C89B3C]" /> SOLVÉRAN® PRIVATE COLLECTION
           </div>
@@ -173,6 +187,10 @@ export function MarketplaceCatalogView({
               </article>
             );
           })}
+        </div>
+
+        <div className="mt-14">
+          <CinematicBannerTemplates />
         </div>
       </main>
 
