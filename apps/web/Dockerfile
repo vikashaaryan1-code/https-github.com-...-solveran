@@ -21,5 +21,6 @@ ENV PORT=3000
 COPY --from=builder /app/apps/web ./apps/web
 COPY --from=builder /app/packages ./packages
 
+WORKDIR /app/apps/web
 EXPOSE 3000
-CMD ["npx", "--prefix", "apps/web", "next", "start", "-p", "3000", "-H", "0.0.0.0"]
+CMD ["./node_modules/.bin/next", "start", "-p", "3000", "-H", "0.0.0.0"]
