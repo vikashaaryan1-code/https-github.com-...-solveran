@@ -1,0 +1,14 @@
+{
+  "name": "aurelion-ai-reos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aurelion - Global AI Real Estate Operating System (An Akul Dravin Realty Group Platform)",
+  "scripts": {
+    "install:all": "npm --prefix apps/web install --legacy-peer-deps && npm --prefix apps/api install && npm --prefix apps/mobile install",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev:mobile": "npm --prefix apps/mobile run start",
+    "build:web": "npm --prefix apps/web run build",
+    "build:api": "npm --prefix apps/api run build"
+  }
+}

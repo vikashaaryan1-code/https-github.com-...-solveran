@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "countries": {
+    "IN": {
+      "name": "India",
+      "currency": "INR",
+      "area_unit": "SQ_FT",
+      "timezone": "Asia/Kolkata",
+      "privacy_law": "DPDP_ACT_2023",
+      "regulators": ["RERA_STATE"],
+      "verification_requirements": ["RERA_PROJECT_ID", "TITLE_DEED_CHAIN", "OWNER_KYC"],
+      "tax_rules": { "gst_under_construction": true, "stamp_duty_state_based": true },
+      "payment_adapters": ["RAZORPAY", "STRIPE"],
+      "data_interoperability": ["DIRECT_DEVELOPER", "AUTHORIZED_PORTAL_FEED"]
+    },
+    "AE": {
+      "name": "United Arab Emirates",
+      "currency": "AED",
+      "area_unit": "SQ_FT",
+      "timezone": "Asia/Dubai",
+      "privacy_law": "UAE_PDPL",
+      "regulators": ["DLD", "RERA_DUBAI"],
+      "verification_requirements": ["TRAKHEESI_PERMIT_QR", "TITLE_DEED_DLD", "BROKER_ORN_BRN"],
+      "tax_rules": { "vat_commercial": 0.05, "dld_transfer_fee": 0.04 },
+      "payment_adapters": ["STRIPE", "ADYEN", "LOCAL_UAE_GATEWAY"],
+      "data_interoperability": ["DLD_AUTHORIZED_FEED", "DIRECT_DEVELOPER"]
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "area_unit": "SQ_FT",
+      "timezone": "Europe/London",
+      "privacy_law": "UK_GDPR",
+      "regulators": ["NTSELAT", "HMRC_AML"],
+      "verification_requirements": ["EPC_RATING", "LAND_REGISTRY_TITLE", "AML_KYC_CHECK"],
+      "tax_rules": { "sdlt_applicable": true, "vat_standard": 0.20 },
+      "payment_adapters": ["STRIPE", "ADYEN"],
+      "data_interoperability": ["AUTHORIZED_UK_PORTAL_FEED", "DIRECT_AGENCY"]
+    },
+    "US": {
+      "name": "United States",
+      "currency": "USD",
+      "area_unit": "SQ_FT",
+      "timezone": "America/New_York",
+      "privacy_law": "US_STATE_PRIVACY",
+      "regulators": ["STATE_REAL_ESTATE_COMMISSION", "FAIR_HOUSING_ACT"],
+      "verification_requirements": ["STATE_LICENSE_ID", "MLS_LISTING_AUTHORIZATION", "FAIR_HOUSING_DISCLOSURE"],
+      "tax_rules": { "transfer_tax_state_local": true },
+      "payment_adapters": ["STRIPE", "ADYEN"],
+      "data_interoperability": ["RESO_WEB_API_2_0", "RESO_DATA_DICTIONARY"]
+    }
+  }
+}

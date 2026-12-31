@@ -1,0 +1,26 @@
+# AURELION — Global AI Real Estate Operating System (Akul Dravin Realty Group)
+> One Platform. Every Property. Every Market. One AI Workforce.
+> Grand Global Launch: 1 January 2027
+
+## About AURELION
+AURELION (an Akul Dravin Realty Group platform) is a multi-country, multi-currency, regulatory-compliant Global AI Real Estate Marketplace and Business Operating System covering India, UAE, United Kingdom, and United States.
+
+## Key Verified Capabilities
+- **4-Axis Property Status Engine:** Independent Availability, Verification (RERA / DLD Trakheesi / EPC / RESO), Construction Progress, and Ownership status.
+- **3D & 4D Glass Digital Twins:** Outside-to-inside virtual property tours with explicit labeling between Proposed 3D and Actual Site Progress.
+- **Cross-Industry Real Estate Coverage:** Residential, Luxury Villas, Off-Plan Towers, Commercial IT Parks, Industrial & Logistics, Hospitality, and Land.
+- **AI Workforce & Document Intelligence:** 30+ specialist AI agents, 5-stage document verification, and multi-role isolated portals.
+
+## Canonical Public Pages
+- Marketplace: /
+- Buy Property: /buy
+- Rent & Lease: /rent
+- New Projects & Off-Plan: /projects
+- Luxury Villas: /luxury
+- Commercial Real Estate: /commercial
+- High-Yield Investments: /investment
+- AI Property Valuation: /valuation
+- Global Mortgage Calculator: /mortgage
+- RERA & Government Compliance: /compliance/rera
+- Banking & Escrow Rules: /compliance/banking
+- Mobile App (Android & iOS): /download

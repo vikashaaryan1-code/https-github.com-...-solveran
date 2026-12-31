@@ -1,0 +1,16 @@
+{
+  "name": "SOLVÉRAN® Global Realty Group",
+  "short_name": "SOLVÉRAN®",
+  "description": "A New Standard in Real Estate — Buy, Sell, Rent, Invest & Manage.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0F14",
+  "theme_color": "#C89B3C",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "platform": "Aurelion AI Command Center",
+  "execution_levels": {
+    "LEVEL_1_AUTONOMOUS": "Executes automatically within pre-approved policies and budget caps.",
+    "LEVEL_2_APPROVAL_REQUIRED": "Drafts action and pauses in ai_approval_queue for human sign-off.",
+    "LEVEL_3_RESTRICTED": "Read/analyze/recommend only. Human specialist executes final action."
+  },
+  "agents": [
+    { "code": "PROPERTY_RESEARCH_AGENT", "name": "Property Research Agent", "category": "INTELLIGENCE", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["search_properties", "fetch_market_trends"] },
+    { "code": "VERIFICATION_AGENT", "name": "Property Verification Agent", "category": "COMPLIANCE", "execution_level": "LEVEL_2_APPROVAL_REQUIRED", "tools": ["ocr_document", "query_rera_dld", "open_verification_case"] },
+    { "code": "VALUATION_AGENT", "name": "AI Valuation Agent", "category": "INTELLIGENCE", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["fetch_comps", "compute_valuation_range"] },
+    { "code": "BUYER_AGENT", "name": "Buyer Concierge Agent", "category": "SALES", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["nl_property_search", "send_virtual_tour", "check_fair_housing"] },
+    { "code": "SELLER_AGENT", "name": "Seller Onboarding Agent", "category": "SALES", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["create_listing_draft", "detect_duplicates", "generate_seo_copy"] },
+    { "code": "RENTAL_AGENT", "name": "Rental & Leasing Agent", "category": "OPERATIONS", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["match_tenants", "schedule_viewing"] },
+    { "code": "LEAD_GEN_AGENT", "name": "Lead Generation Agent", "category": "GROWTH", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["ingest_lead", "enrich_source_attribution"] },
+    { "code": "LEAD_QUALIFICATION_AGENT", "name": "Lead Qualification Agent", "category": "CRM", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["score_lead_0_100", "route_to_agent"] },
+    { "code": "WHATSAPP_AGENT", "name": "24x7 Multilingual WhatsApp Agent", "category": "SALES", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["detect_language", "verify_opt_in", "search_properties", "book_site_visit"] },
+    { "code": "VOICE_AGENT", "name": "AI Voice & IVR Agent", "category": "SALES", "execution_level": "LEVEL_2_APPROVAL_REQUIRED", "tools": ["verify_call_consent", "place_outbound_call", "log_transcript"] },
+    { "code": "SALES_AGENT", "name": "Sales Pipeline Agent", "category": "CRM", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["update_crm_stage", "prepare_offer_summary"] },
+    { "code": "FOLLOWUP_AGENT", "name": "Follow-up & Nurture Agent", "category": "CRM", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["schedule_followup", "send_price_drop_alert"] },
+    { "code": "MARKETING_STRATEGIST_AGENT", "name": "Marketing Strategist Agent", "category": "CONTENT_FACTORY", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["competitor_research", "build_content_calendar"] },
+    { "code": "SEO_AGENT", "name": "SEO Optimization Agent", "category": "CONTENT_FACTORY", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["generate_meta_tags", "audit_canonical_urls", "check_duplicate_pages"] },
+    { "code": "AEO_AGENT", "name": "Answer Engine Optimization Agent", "category": "CONTENT_FACTORY", "execution_level": "LEVEL_2_APPROVAL_REQUIRED", "tools": ["draft_city_guide", "draft_investment_faq", "fact_check_claims"] },
+    { "code": "SOCIAL_MEDIA_AGENT", "name": "Social Publishing Agent", "category": "CONTENT_FACTORY", "execution_level": "LEVEL_2_APPROVAL_REQUIRED", "tools": ["format_for_platform", "publish_authorized_account"] },
+    { "code": "REELS_AGENT", "name": "Short-Form Reels Agent", "category": "CONTENT_FACTORY", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["assemble_property_reel", "add_captions"] },
+    { "code": "SCRIPT_AGENT", "name": "Hook & Script Agent", "category": "CONTENT_FACTORY", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["discover_trends", "write_video_script"] },
+    { "code": "GRAPHIC_AGENT", "name": "Creative & Brand Kit Agent", "category": "CONTENT_FACTORY", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["generate_listing_creative", "apply_brand_tokens"] },
+    { "code": "AD_AGENT", "name": "Paid Ads Execution Agent", "category": "MARKETING", "execution_level": "LEVEL_2_APPROVAL_REQUIRED", "tools": ["create_ad_draft", "monitor_cpl", "pause_underperforming_ad"] },
+    { "code": "BUDGET_AGENT", "name": "Marketing Budget Guardrail Agent", "category": "FINANCE", "execution_level": "LEVEL_2_APPROVAL_REQUIRED", "tools": ["enforce_daily_cap", "reallocate_within_approved_budget"] },
+    { "code": "CRM_AGENT", "name": "CRM Hygiene & Sync Agent", "category": "CRM", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["deduplicate_contacts", "sync_conversation_history"] },
+    { "code": "APPOINTMENT_AGENT", "name": "Calendar & Site Visit Agent", "category": "OPERATIONS", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["check_agent_availability", "confirm_site_visit"] },
+    { "code": "INVESTMENT_AGENT", "name": "Investment Intelligence Agent", "category": "INTELLIGENCE", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["compute_yield_roi", "model_5_10_yr_scenarios"] },
+    { "code": "MORTGAGE_AGENT", "name": "Mortgage & Affordability Agent", "category": "FINANCE", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["calculate_emi", "check_ltv_rules_by_country"] },
+    { "code": "PROPERTY_MANAGER_AGENT", "name": "Property Operations Agent", "category": "OPERATIONS", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["track_lease_renewals", "generate_owner_statement"] },
+    { "code": "MAINTENANCE_AGENT", "name": "AI Maintenance Triage Agent", "category": "OPERATIONS", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["classify_urgency", "create_work_order", "dispatch_approved_vendor"] },
+    { "code": "FINANCE_AGENT", "name": "Finance & Reconciliation Agent", "category": "FINANCE", "execution_level": "LEVEL_3_RESTRICTED", "tools": ["reconcile_ledger", "draft_commission_payout"] },
+    { "code": "LEGAL_WORKFLOW_AGENT", "name": "Legal & Compliance Agent", "category": "COMPLIANCE", "execution_level": "LEVEL_3_RESTRICTED", "tools": ["check_disclosure_checklist", "flag_dispute_for_counsel"] },
+    { "code": "EXECUTIVE_AGENT", "name": "Executive BI & Anomaly Agent", "category": "INTELLIGENCE", "execution_level": "LEVEL_1_AUTONOMOUS", "tools": ["compile_daily_brief", "detect_integration_failures"] }
+  ]
+}

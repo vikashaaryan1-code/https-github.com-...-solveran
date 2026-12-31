@@ -1,0 +1,38 @@
+name: Aurelion CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-contracts-and-db:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate OpenAPI 3.1 Spec
+        uses: char0n/swagger-editor-validate@v1
+        with:
+          definition-file: api/openapi.yaml
+      - name: Validate JSON Schemas & Configs
+        run: |
+          python3 -m json.tool design-system/tokens.json > /dev/null
+          python3 -m json.tool ai/agents-catalog.json > /dev/null
+          python3 -m json.tool config/country-adapters.json > /dev/null
+
+  build-and-test:
+    needs: validate-contracts-and-db
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Application Tests (placeholder for Phase 1 app repos)
+        run: echo "Ready for Next.js, NestJS, and FastAPI test suites."

@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "AURELION Private Estates",
+    "slug": "aurelion-real-estate-os",
+    "version": "1.0.0",
+    "scheme": "aurelion",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#060913"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.akuldravin.aurelion"
+    },
+    "android": {
+      "package": "com.akuldravin.aurelion",
+      "adaptiveIcon": {
+        "backgroundColor": "#060913"
+      }
+    },
+    "plugins": ["expo-router"]
+  }
+}

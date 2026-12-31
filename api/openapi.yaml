@@ -1,0 +1,430 @@
+openapi: 3.1.0
+info:
+  title: Aurelion — Global AI Real Estate OS API
+  version: 1.0.0
+  description: |
+    Unified API for the Aurelion Global Property Marketplace, AI Business OS,
+    and Autonomous AI Workforce (An Akul Dravin Realty Group Platform).
+  contact:
+    name: Aurelion Platform Architecture
+servers:
+  - url: https://api.aurelion.global/api/v1
+    description: Global Production Gateway
+  - url: http://localhost:4000/api/v1
+    description: Local Development Gateway
+
+security:
+  - BearerAuth: []
+
+paths:
+  /properties:
+    get:
+      summary: Search properties (structured filters + natural language AI query)
+      tags: [Properties]
+      parameters:
+        - name: q
+          in: query
+          description: Natural language query (e.g., "3-bed luxury villa in Dubai under AED 3M")
+          schema: { type: string }
+        - name: country_code
+          in: query
+          schema: { type: string, pattern: "^[A-Z]{2}$" }
+        - name: availability_status
+          in: query
+          schema: { $ref: "#/components/schemas/AvailabilityStatus" }
+        - name: verification_status
+          in: query
+          schema: { $ref: "#/components/schemas/VerificationStatus" }
+        - name: min_price
+          in: query
+          schema: { type: number }
+        - name: max_price
+          in: query
+          schema: { type: number }
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20, maximum: 100 }
+      responses:
+        "200":
+          description: Paginated property results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Property" }
+                  meta:
+                    $ref: "#/components/schemas/PaginationMeta"
+    post:
+      summary: Create a new property listing
+      tags: [Properties]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreatePropertyRequest" }
+      responses:
+        "201":
+          description: Property created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Property" }
+
+  /properties/{id}:
+    get:
+      summary: Get full property intelligence, 4-axis status, valuation & 3D media
+      tags: [Properties]
+      parameters:
+        - $ref: "#/components/parameters/ResourceId"
+      responses:
+        "200":
+          description: Property detail
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Property" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /properties/{id}/status:
+    patch:
+      summary: Update one or more independent property status axes
+      tags: [Properties]
+      parameters:
+        - $ref: "#/components/parameters/ResourceId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [axis, new_value]
+              properties:
+                axis:
+                  type: string
+                  enum: [AVAILABILITY, CONSTRUCTION, VERIFICATION, OWNERSHIP]
+                new_value:
+                  type: string
+                reason:
+                  type: string
+      responses:
+        "200":
+          description: Status updated and audit event recorded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Property" }
+
+  /properties/{id}/verify:
+    post:
+      summary: Submit property evidence for country-specific verification
+      tags: [Verification]
+      parameters:
+        - $ref: "#/components/parameters/ResourceId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [document_type, storage_uri, checksum_sha256]
+              properties:
+                document_type: { type: string, example: TRAKHEESI_QR }
+                authority_reference: { type: string }
+                storage_uri: { type: string, format: uri }
+                checksum_sha256: { type: string }
+      responses:
+        "202":
+          description: Verification case opened
+
+  /projects:
+    post:
+      summary: Register a new developer construction project
+      tags: [Developers]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [developer_id, country_code, city_id, name]
+              properties:
+                developer_id: { type: string, format: uuid }
+                country_code: { type: string }
+                city_id: { type: string, format: uuid }
+                name: { type: string }
+                authority_permit_id: { type: string }
+                planned_completion_date: { type: string, format: date }
+      responses:
+        "201":
+          description: Project created
+
+  /leads:
+    post:
+      summary: Create or ingest a lead from Web, WhatsApp, or Ads
+      tags: [CRM]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [source_channel, currency]
+              properties:
+                property_id: { type: string, format: uuid }
+                source_channel: { type: string, example: WHATSAPP }
+                budget_min: { type: number }
+                budget_max: { type: number }
+                currency: { type: string }
+                preferences: { type: object }
+      responses:
+        "201":
+          description: Lead created
+
+  /leads/{id}/score:
+    post:
+      summary: Trigger AI lead scoring (0-100)
+      tags: [CRM]
+      parameters:
+        - $ref: "#/components/parameters/ResourceId"
+      responses:
+        "200":
+          description: Score computed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  lead_id: { type: string, format: uuid }
+                  ai_score: { type: integer, minimum: 0, maximum: 100 }
+                  classification: { type: string, enum: [HOT, WARM, NURTURE, COLD] }
+
+  /ai/tasks:
+    post:
+      summary: Dispatch a task to the AI Orchestrator
+      tags: [AI Workforce]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agent_code, trigger_event, input_payload]
+              properties:
+                agent_code: { type: string, example: WHATSAPP_AGENT }
+                trigger_event: { type: string, example: INBOUND_WHATSAPP_MESSAGE }
+                input_payload: { type: object }
+      responses:
+        "202":
+          description: AI task accepted
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AITaskStatus" }
+
+  /ai/tasks/{id}:
+    get:
+      summary: Get AI task execution status and approval state
+      tags: [AI Workforce]
+      parameters:
+        - $ref: "#/components/parameters/ResourceId"
+      responses:
+        "200":
+          description: AI task details
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AITaskStatus" }
+
+  /campaigns:
+    post:
+      summary: Create an AI-assisted ad campaign within approved budget caps
+      tags: [Marketing]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [country_code, name, channel, monthly_budget_cap, currency]
+              properties:
+                country_code: { type: string }
+                name: { type: string }
+                channel: { type: string, enum: [META, GOOGLE, YOUTUBE, LINKEDIN, TIKTOK] }
+                monthly_budget_cap: { type: number }
+                currency: { type: string }
+      responses:
+        "201":
+          description: Campaign drafted
+
+  /bookings:
+    post:
+      summary: Create an idempotent property booking
+      tags: [Sales]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [property_id, booking_amount, currency]
+              properties:
+                property_id: { type: string, format: uuid }
+                lead_id: { type: string, format: uuid }
+                booking_amount: { type: number }
+                currency: { type: string }
+      responses:
+        "201":
+          description: Booking created
+        "409":
+          description: Property already reserved or duplicate booking prevented
+
+  /payments:
+    post:
+      summary: Initiate an idempotent payment via country-specific adapter
+      tags: [Finance]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [booking_id, amount, currency, provider]
+              properties:
+                booking_id: { type: string, format: uuid }
+                amount: { type: number }
+                currency: { type: string }
+                provider: { type: string, enum: [STRIPE, RAZORPAY, ADYEN] }
+      responses:
+        "201":
+          description: Payment intent created
+
+  /commissions:
+    get:
+      summary: Retrieve multi-tier franchise & agent commission ledger
+      tags: [Finance]
+      responses:
+        "200":
+          description: Commission entries
+
+  /analytics:
+    get:
+      summary: Global or country-filtered real-time business intelligence
+      tags: [Analytics]
+      parameters:
+        - name: country_code
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Real-time KPIs
+
+  /countries/{code}/config:
+    get:
+      summary: Fetch country adapter configuration (currency, unit, regulatory rules)
+      tags: [Globalization]
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[A-Z]{2}$" }
+      responses:
+        "200":
+          description: Country configuration
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    ResourceId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 8, maxLength: 128 }
+
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: string }
+              code: { type: string }
+
+  schemas:
+    AvailabilityStatus:
+      type: string
+      enum: [AVAILABLE, RESERVED, UNDER_OFFER, UNDER_NEGOTIATION, BOOKING_IN_PROGRESS, SOLD, RENTED, WITHDRAWN, EXPIRED, TEMPORARILY_UNAVAILABLE]
+    ConstructionStatus:
+      type: string
+      enum: [PROPOSED, PLANNING_APPROVAL, APPROVED, PRE_LAUNCH, LAUNCHED, EXCAVATION, FOUNDATION, STRUCTURE, SUPERSTRUCTURE, MEP_WORK, INTERIOR_WORK, FINISHING, INSPECTION, COMPLETION_PENDING, READY_TO_MOVE, HANDED_OVER, DELAYED, SUSPENDED, CANCELLED]
+    VerificationStatus:
+      type: string
+      enum: [UNVERIFIED, SUBMITTED, VERIFICATION_PENDING, IDENTITY_VERIFIED, OWNERSHIP_VERIFIED, LEGAL_REVIEW, AUTHORITY_VERIFIED, FULLY_VERIFIED, REJECTED, VERIFICATION_EXPIRED, DISPUTED]
+    OwnershipStatus:
+      type: string
+      enum: [INDIVIDUAL_OWNER, JOINT_OWNERSHIP, COMPANY_OWNED, DEVELOPER_OWNED, AGENT_MANDATED, LEASEHOLD, FREEHOLD, MORTGAGE_REGISTERED, ENCUMBRANCE_CHECK_PENDING, TRANSFER_PENDING, TITLE_DISPUTED, TRANSACTION_COMPLETED]
+
+    Property:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        country_code: { type: string }
+        title: { type: string }
+        transaction_type: { type: string }
+        property_type: { type: string }
+        availability_status: { $ref: "#/components/schemas/AvailabilityStatus" }
+        construction_status: { $ref: "#/components/schemas/ConstructionStatus" }
+        verification_status: { $ref: "#/components/schemas/VerificationStatus" }
+        ownership_status: { $ref: "#/components/schemas/OwnershipStatus" }
+        price_amount: { type: number }
+        currency: { type: string }
+        area_value: { type: number }
+        area_unit: { type: string }
+        ai_estimated_value: { type: number, nullable: true }
+        last_status_confirmed_at: { type: string, format: date-time, nullable: true }
+
+    CreatePropertyRequest:
+      type: object
+      required: [country_code, city_id, title, transaction_type, property_type, price_amount, currency, area_value]
+      properties:
+        country_code: { type: string }
+        city_id: { type: string, format: uuid }
+        title: { type: string }
+        transaction_type: { type: string }
+        property_type: { type: string }
+        price_amount: { type: number }
+        currency: { type: string }
+        area_value: { type: number }
+        area_unit: { type: string, default: SQ_FT }
+
+    AITaskStatus:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        agent_code: { type: string }
+        status: { type: string, enum: [RUNNING, AWAITING_APPROVAL, COMPLETED, FAILED, BLOCKED] }
+        output_payload: { type: object, nullable: true }
+
+    PaginationMeta:
+      type: object
+      properties:
+        page: { type: integer }
+        limit: { type: integer }
+        total: { type: integer }
