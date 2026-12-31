@@ -55,24 +55,40 @@ export async function GET(
       },
     });
   } catch {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220">
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500">
       <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E8C97A"/>
-          <stop offset="50%" stop-color="#C89B3C"/>
-          <stop offset="100%" stop-color="#9A7020"/>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F5DF98"/>
+          <stop offset="45%" stop-color="#C89B3C"/>
+          <stop offset="100%" stop-color="#8A6114"/>
+        </linearGradient>
+        <linearGradient id="darkBldg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#222733"/>
+          <stop offset="100%" stop-color="#0D0F14"/>
         </linearGradient>
       </defs>
-      <rect width="600" height="220" rx="18" fill="#0D0F14"/>
-      <rect x="8" y="8" width="584" height="204" rx="14" fill="none" stroke="url(#g)" stroke-width="3"/>
-      <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-size="64" font-weight="bold" letter-spacing="8" fill="url(#g)">SOLVÉRAN®</text>
-      <text x="50%" y="74%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" letter-spacing="5" fill="#E8C97A">GLOBAL REALTY GROUP</text>
+      <rect width="1000" height="500" fill="#FFFFFF"/>
+      <!-- Skyscrapers cluster centered in x:330..570, y:20..205 -->
+      <rect x="345" y="130" width="32" height="72" fill="url(#darkBldg)" stroke="url(#goldGrad)" stroke-width="3"/>
+      <rect x="385" y="100" width="38" height="102" fill="url(#darkBldg)" stroke="url(#goldGrad)" stroke-width="3"/>
+      <polygon points="432,202 432,48 456,28 480,48 480,202" fill="url(#darkBldg)" stroke="url(#goldGrad)" stroke-width="3.5"/>
+      <rect x="490" y="75" width="36" height="127" fill="url(#darkBldg)" stroke="url(#goldGrad)" stroke-width="3"/>
+      <rect x="534" y="115" width="28" height="87" fill="url(#darkBldg)" stroke="url(#goldGrad)" stroke-width="3"/>
+      <!-- 3D Metallic Gold 'S' Ribbon & Global Orbit -->
+      <path d="M510 34 C435 12, 365 44, 385 88 C405 130, 520 120, 525 162 C528 190, 465 206, 360 198" fill="none" stroke="url(#goldGrad)" stroke-width="18" stroke-linecap="round"/>
+      <path d="M210 198 Q480 218 760 128 Q795 112 720 96" fill="none" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
+      <!-- Orbiting Golden Globe -->
+      <circle cx="695" cy="112" r="46" fill="url(#goldGrad)" stroke="#8A6114" stroke-width="2.5"/>
+      <ellipse cx="695" cy="112" rx="22" ry="45" fill="none" stroke="#FFF7D6" stroke-width="2" opacity="0.7"/>
+      <line x1="650" y1="112" x2="740" y2="112" stroke="#FFF7D6" stroke-width="2" opacity="0.7"/>
+      <path d="M660 90 Q695 102 730 90" fill="none" stroke="#FFF7D6" stroke-width="1.8" opacity="0.6"/>
+      <path d="M660 134 Q695 122 730 134" fill="none" stroke="#FFF7D6" stroke-width="1.8" opacity="0.6"/>
     </svg>`;
     return new NextResponse(svg, {
       status: 200,
       headers: {
         'Content-Type': 'image/svg+xml',
-        'Cache-Control': 'public, max-age=3600',
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
       },
     });
   }
