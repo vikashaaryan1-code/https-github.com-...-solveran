@@ -66,6 +66,7 @@ export function LuxuryFooter() {
             <Link href="/mortgage" className="hover:text-[#D4AF37]">Mortgage Calc</Link>
             <Link href="/directory" className="hover:text-[#D4AF37]">Directory</Link>
             <Link href="/insights" className="hover:text-[#D4AF37]">News &amp; Guides</Link>
+            <Link href="/seo-geo" className="hover:text-[#D4AF37]">Global SEO &amp; GEO</Link>
             <Link href="/brand-kit" className="hover:text-[#D4AF37]">Brand Kit</Link>
             {session ? (
               <>

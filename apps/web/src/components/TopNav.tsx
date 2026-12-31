@@ -21,6 +21,7 @@ const NAV_ITEMS: NavLink[] = [
   { href: '/projects', label: 'Projects', roles: 'PUBLIC' },
   { href: '/valuation', label: 'Valuation', roles: 'PUBLIC' },
   { href: '/mortgage', label: 'Mortgage', roles: 'PUBLIC' },
+  { href: '/seo-geo', label: 'SEO & GEO', roles: 'PUBLIC' },
   { href: '/compliance/rera', label: 'RERA & Legal', roles: 'PUBLIC' },
   { href: '/map', label: 'Map', roles: 'PUBLIC' },
   { href: '/certificates', label: 'Letters & Certs', roles: ['MASTER_ADMIN', 'DEVELOPER', 'CHANNEL_PARTNER', 'BROKER', 'FRANCHISE', 'BUYER'] },
